@@ -1,5 +1,19 @@
 import { Language } from '../types';
 
+export function formatMADParts(amount: number | null | undefined, language: Language = 'fr') {
+  const currency = language === 'ar' ? 'د.م.' : 'MAD';
+  if (amount == null || !Number.isFinite(amount)) return { number: `0,00`, currency };
+  
+  const rounded = Math.round(Math.abs(amount) * 100) / 100;
+  const isZero = rounded === 0;
+  
+  const [integer, decimal] = rounded.toFixed(2).split('.');
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  
+  const sign = !isZero && amount < 0 ? '−' : '';
+  return { number: `${sign}${grouped},${decimal}`, currency };
+}
+
 /**
  * Format currency in Moroccan Dirhams (MAD)
  * Example: 1250 -> "1 250,00 MAD" or "1 250,00 د.م."
@@ -10,17 +24,8 @@ export function formatMAD(
   hide: boolean = false,
   language: Language = 'fr'
 ): string {
-  const currencySymbol = language === 'ar' ? 'د.م.' : 'MAD';
-  if (amount === null || amount === undefined || isNaN(amount)) {
-    return `0,00 ${currencySymbol}`;
-  }
-
-  const parts = Math.abs(amount).toFixed(2).split('.');
-  const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const decimalPart = parts[1];
-
-  const prefix = amount < 0 ? '-' : '';
-  return `${prefix}${integerPart},${decimalPart} ${currencySymbol}`;
+  const { number, currency } = formatMADParts(amount, language);
+  return `${number}\u00a0${currency}`;
 }
 
 /**
