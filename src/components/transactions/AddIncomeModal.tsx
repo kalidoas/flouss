@@ -2,9 +2,9 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
-import { AmountKeypad } from '../common/AmountKeypad';
 import { CategoryChipRow } from '../common/CategoryChipRow';
 import { CustomDatePicker } from '../common/CustomDatePicker';
+import { TransactionAmountKeypad, evaluateAmountExpression } from './TransactionAmountKeypad';
 import {
   getTodayDateStr,
   getCurrentTimeStr,
@@ -12,7 +12,7 @@ import {
 } from '../../utils/formatters';
 import { translations } from '../../i18n/translations';
 import { Transaction } from '../../types';
-import { Check, Clock3 } from 'lucide-react';
+import { Check, Pencil } from 'lucide-react';
 
 interface AddIncomeModalProps {
   isOpen: boolean;
@@ -74,7 +74,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
     }
   }, [incomeSources, sourceId]);
 
-  const numericAmount = parseFloat(amountStr.replace(/\s/g, '').replace(',', '.')) || 0;
+  const numericAmount = evaluateAmountExpression(amountStr) ?? 0;
 
   const selectedSource = useMemo(
     () => incomeSources.find((s) => s.id === sourceId),
@@ -144,16 +144,18 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
       title={transactionToEdit ? t.transactionTitleIncomeEdit : t.transactionTitleIncome}
       subtitle={transactionToEdit ? t.transactionSubtitleIncomeEdit : t.transactionSubtitleIncome}
       maxWidth="md"
+      className="sm:[&>div.overflow-y-auto]:!p-3"
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:gap-0.5">
         {/* 1. Large Amount Readout with tactile In-App Keypad */}
-        <AmountKeypad
+        <TransactionAmountKeypad
           amount={amountStr}
           onChange={(val) => {
             setAmountStr(val);
             setError('');
           }}
           currency={translations[language].currency}
+          language={language}
         />
 
         {error && <p className="text-xs font-semibold text-negative">{error}</p>}
@@ -163,13 +165,15 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
           <span className="text-[11px] font-medium text-muted uppercase tracking-wider block">
             {t.source}
           </span>
-          <CategoryChipRow
-            incomeSources={incomeSources}
-            selectedId={sourceId}
-            onSelect={handleSelectSource}
-            language={language}
-            type="income"
-          />
+          <div className="overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)' }}>
+            <CategoryChipRow
+              incomeSources={incomeSources}
+              selectedId={sourceId}
+              onSelect={handleSelectSource}
+              language={language}
+              type="income"
+            />
+          </div>
         </div>
 
         {financialAccounts.length > 1 && (
@@ -183,7 +187,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
 
         {/* Optional Subsource Chips */}
         {availableSubSources.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <div className="grid grid-flow-col grid-rows-2 auto-cols-max gap-1.5 overflow-x-auto no-scrollbar py-1">
             {availableSubSources.map((sub) => {
               const isSelected = subSourceId === sub.id;
               return (
@@ -191,7 +195,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
                   key={sub.id}
                   type="button"
                   onClick={() => setSubSourceId(isSelected ? null : sub.id)}
-                  className={`min-h-[36px] px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`min-h-[36px] whitespace-nowrap px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-positive text-accent-contrast font-bold'
                       : 'bg-surface-raised border border-border-subtle text-muted hover:text-content'
@@ -221,7 +225,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
         {/* 4. Optional Note Input */}
         <label className="block rounded-2xl border border-border-subtle bg-surface px-3.5 py-2">
           <span className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold text-muted">
-            <Clock3 className="h-3 w-3" />
+            <Pencil className="h-3 w-3" />
             {t.note}
           </span>
           <input
@@ -233,7 +237,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
         </label>
 
         {/* 5. Sticky Full-Width Save Button */}
-        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md">
+        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md" style={{ paddingBlockEnd: 'max(env(safe-area-inset-bottom), 0.75rem)' }}>
           <Button
             type="submit"
             variant="income"
@@ -241,7 +245,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
             icon={<Check className="w-4 h-4 stroke-[2.5]" />}
             className="min-h-[48px] text-sm font-bold bg-positive hover:bg-positive text-accent-contrast"
           >
-            {t.save}
+            {t.saveIncome}
           </Button>
         </div>
       </form>
