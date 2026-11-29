@@ -4178,7 +4178,7 @@ export const translations = {
       color: 'Color',
       subTaskDetails: 'Sub-task Details',
       subTaskTitle: 'Sub-task Title',
-      xpPoints: 'Experience Points (XP)',
+      xpPoints: "pts",
       moduleDetails: 'Study Module Details',
       subTaskPlaceholderCoding: 'e.g. Vue.js, Node.js, Docker...',
       subTaskPlaceholderEnglish: 'e.g. Listening, Grammar, Speaking...',
