@@ -48,6 +48,12 @@ export const IncomePage: React.FC = () => {
   // Filter only income transactions
   const allIncomeTransactions = (transactions || []).filter((tx: Transaction) => tx?.type === 'income');
 
+  const activeSourcesCount = useMemo(() => {
+    return incomeSources.filter(source => {
+      return allIncomeTransactions.some(tx => tx.sourceId === source.id);
+    }).length;
+  }, [incomeSources, allIncomeTransactions]);
+
   // Income transactions filtered by month and source
   const filteredIncomeTransactions = allIncomeTransactions.filter((tx: Transaction) => {
     if (selectedMonth !== 'all' && !isTransactionInMonth(tx.date, selectedMonth)) {
@@ -59,8 +65,11 @@ export const IncomePage: React.FC = () => {
     return true;
   });
 
-  // Calculate total earned per source for the selected period
-  const sourceStats = incomeSources.map((source: IncomeSource) => {
+  // Active income sources count
+  const activeSourcesCount = useMemo(() => {
+    return sourceStats.filter(stat => stat.count > 0).length;
+  }, [sourceStats]);
+
     const txForSource = allIncomeTransactions.filter((tx: Transaction) => {
       if (tx.sourceId !== source.id) return false;
       if (selectedMonth !== 'all' && !isTransactionInMonth(tx.date, selectedMonth)) return false;
@@ -207,7 +216,7 @@ export const IncomePage: React.FC = () => {
             {t.sources}
           </h2>
           <span className="text-xs text-muted font-medium">
-            {t.activeSources.replace('{count}', String(incomeSources.length))}
+            {t.activeSources.replace('{count}', String(activeSourcesCount))}
           </span>
         </div>
 
