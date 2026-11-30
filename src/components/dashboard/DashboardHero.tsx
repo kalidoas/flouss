@@ -11,6 +11,8 @@ import { getNetPresentation } from '../../utils/dashboard';
 import { translations } from '../../i18n/translations';
 import { ArrowDownRight, ArrowUpRight, Pencil, PiggyBank, TrendingDown, TrendingUp } from 'lucide-react';
 import { GrainyHeroBackdrop } from '../backgrounds/GrainyHeroBackdrop';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { BudgetRing } from './BudgetRing';
 
 interface Props {
   selectedMonth: string;
@@ -31,6 +33,12 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   const today = new Date();
   const isCurrentMonth = safeMonth === currentMonth;
 
+  // 3D Tilt Logic
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(useTransform(y, [-100, 100], [4, -4]), { stiffness: 400, damping: 30 });
+  const rotateY = useSpring(useTransform(x, [-100, 100], [-4, 4]), { stiffness: 400, damping: 30 });
+
   const summary = useMemo(
     () => selectDashboardFinancials(initialBalance, txList, safeMonth),
     [initialBalance, txList, safeMonth]
@@ -39,6 +47,9 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
     () => selectDailyBudgetKpi(summary.balance, subscriptions),
     [summary.balance, subscriptions]
   );
+  
+  const percentage = dailyBudget.dailyBudget ? Math.min(100, Math.round((dailyBudget.remainingAfterBills / dailyBudget.dailyBudget) * 100)) : 0;
+  
   const series = useMemo(
     () => buildBalanceSeries(initialBalance, txList, safeMonth, currentMonth, today),
     [initialBalance, txList, safeMonth, currentMonth]
@@ -60,36 +71,18 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   const quickAdd = (type: 'income' | 'expense') =>
     window.dispatchEvent(new CustomEvent('flouss:quick-add', { detail: { type } }));
 
-  useEffect(() => {
-    const card = balanceCardRef.current;
-    if (!card || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      card.classList.toggle('is-visible', entry.isIntersecting);
-    }, { threshold: 0.2 });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-
-  const handleBalancePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'touch') return;
     const card = balanceCardRef.current;
     if (!card) return;
     const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`);
-    card.style.setProperty('--tilt-y', `${(x - 0.5) * 7}deg`);
-    card.style.setProperty('--shine-x', `${x * 100}%`);
-    card.style.setProperty('--shine-y', `${y * 100}%`);
+    x.set(event.clientX - bounds.left - bounds.width / 2);
+    y.set(event.clientY - bounds.top - bounds.height / 2);
   };
 
-  const resetBalancePointer = () => {
-    const card = balanceCardRef.current;
-    if (!card) return;
-    card.style.setProperty('--tilt-x', '0deg');
-    card.style.setProperty('--tilt-y', '0deg');
-    card.style.setProperty('--shine-x', '82%');
-    card.style.setProperty('--shine-y', '24%');
+  const handlePointerLeave = () => {
+    x.set(0);
+    y.set(0);
   };
 
   return (
