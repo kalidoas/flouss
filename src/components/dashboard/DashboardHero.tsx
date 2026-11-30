@@ -88,66 +88,74 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   return (
     <div className="relative z-0 min-w-0">
       {/* Hero Balance Card */}
+      <motion.div
+      ref={balanceCardRef}
+      style={{
+        rotateX,
+        rotateY,
+        transformStyle: 'preserve-3d',
+      }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative z-0 min-w-0"
+    >
+      {/* Hero Balance Card */}
       <div
-        ref={balanceCardRef}
-        data-spotlight="true"
-        onPointerMove={handleBalancePointerMove}
-        onPointerLeave={resetBalancePointer}
         className="spotlight-card flouss-balance-hero group relative isolate overflow-hidden rounded-[24px] bg-surface dark:bg-surface-3/5 p-5 sm:p-6 border border-border-subtle dark:border-white/10 shadow-xs min-w-0 min-h-[220px] sm:min-h-[250px]"
       >
         <GrainyHeroBackdrop />
-        <div className="relative z-10 flex flex-col gap-2 min-w-0">
-          {/* Title & Edit Button (sentence case, 15-17px, font-semibold) */}
-          <div className="flex items-center justify-between gap-2 min-w-0">
-            <h1 className="text-[13px] sm:text-xs font-semibold text-muted dark:text-muted truncate leading-tight">
-              {t.totalBalance}
-            </h1>
-            {!emptyState && isCurrentMonth && (
-              <button
-                type="button"
-                onClick={() => setAdjustOpen(true)}
-                aria-label={tWallet.adjustBalance}
-                title={tWallet.adjustBalance}
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:text-content hover:bg-surface-raised dark:text-content dark:hover:bg-surface-raised/[0.08] dark:hover:text-content transition-all active:scale-95 duration-200 cursor-pointer"
+        <div className="relative z-10 flex items-start justify-between min-w-0">
+          <div className="flex flex-col gap-2 min-w-0">
+            {/* Title & Edit Button */}
+            <div className="flex items-center gap-2 min-w-0">
+              <h1 className="text-[13px] sm:text-xs font-semibold text-muted dark:text-muted truncate leading-tight">
+                {t.totalBalance}
+              </h1>
+              {!emptyState && isCurrentMonth && (
+                <button
+                  type="button"
+                  onClick={() => setAdjustOpen(true)}
+                  aria-label={tWallet.adjustBalance}
+                  title={tWallet.adjustBalance}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:text-content hover:bg-surface-raised dark:text-content dark:hover:bg-surface-raised/[0.08] dark:hover:text-content transition-all active:scale-95 duration-200 cursor-pointer"
+                >
+                  <Pencil className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+
+            {/* Balance Amount (compact) */}
+            <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 min-w-0 mt-4 sm:mt-5">
+              <Money
+                amount={summary.balance}
+                className="max-w-full text-[clamp(1.6rem,9vw,3.625rem)] sm:text-[52px] lg:text-[58px] font-bold leading-none tracking-[-0.055em] tabular-nums text-content dark:text-content min-w-0"
+              />
+            </div>
+
+            {/* Delta Chip */}
+            <div className="flex items-center gap-2 min-w-0 mt-1">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
+                  deltaPositive
+                    ? 'border-accent-500/20 bg-accent-500/10 text-positive dark:text-positive'
+                    : 'border-negative-500/20 bg-negative-500/10 text-negative dark:text-negative'
+                }`}
               >
-                <Pencil className="h-3 w-3" />
-              </button>
-            )}
+                {deltaPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
+                <span>{delta > 0 ? '+' : ''}{deltaPercent}% {t.deltaThisMonth}</span>
+              </span>
+            </div>
           </div>
-
-          {/* Balance Amount (compact) */}
-          <div className="flex items-baseline flex-wrap gap-x-2 gap-y-1 min-w-0 mt-4 sm:mt-5">
-            <Money
-              amount={summary.balance}
-              className="max-w-full text-[clamp(1.6rem,9vw,3.625rem)] sm:text-[52px] lg:text-[58px] font-bold leading-none tracking-[-0.055em] tabular-nums text-content dark:text-content min-w-0"
-            />
-          </div>
-
-          {/* Delta Chip */}
-          <div className="flex items-center gap-2 min-w-0 mt-1">
-            <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold shrink-0 ${
-                deltaPositive
-                  ? 'border-accent-500/20 bg-accent-500/10 text-positive dark:text-positive'
-                  : 'border-negative-500/20 bg-negative-500/10 text-negative dark:text-negative'
-              }`}
-            >
-              {deltaPositive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-              <span>{delta > 0 ? '+' : ''}{deltaPercent}% {t.deltaThisMonth}</span>
-            </span>
-          </div>
-
+          
+          {/* Budget Gauge */}
           {!emptyState && dailyBudget.dailyBudget !== null && (
-            <p className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-xs font-medium text-muted">
-              <Money amount={dailyBudget.remainingAfterBills} className="font-semibold text-content" />
-              <span>{t.remainingAfterBills}</span>
-              <span aria-hidden="true">· ~</span>
-              <Money amount={dailyBudget.dailyBudget} className="font-semibold text-content" />
-              <span>{t.perDay}</span>
-            </p>
+            <div className="shrink-0">
+                <BudgetRing remaining={dailyBudget.remainingAfterBills} percentage={percentage} />
+            </div>
           )}
         </div>
       </div>
+    </motion.div>
 
       {!emptyState && <>
       {/* Quick Actions (compact) */}
