@@ -23,6 +23,7 @@ export interface KpiCardProps {
   footerRight?: React.ReactNode;
   badge?: string;
   isPositiveGood?: boolean;
+  flat?: boolean;
 }
 
 const COLOR_MAP: Record<string, { iconBg: string; iconText: string; iconBorder: string; glow: string }> = {
@@ -93,6 +94,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   footerRight,
   badge,
   isPositiveGood = true,
+  flat = false,
 }) => {
   const { language } = useAppStore();
   const themeStyles = COLOR_MAP[color] || COLOR_MAP.zinc;
@@ -115,8 +117,8 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   return (
     <div
       data-spotlight="true"
-      className="spotlight-card flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-surface-3 backdrop-blur-xl border border-border overflow-hidden min-h-[142px] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_12px_28px_-10px_rgba(0,0,0,0.5)] transition-all group relative"
-      style={{ backgroundImage: themeStyles.glow }}
+      className={`flex flex-col justify-between p-4 sm:p-5 rounded-2xl border overflow-hidden min-h-[142px] transition-all group relative ${flat ? 'bg-surface border-border-subtle' : 'spotlight-card bg-surface-3 backdrop-blur-xl border-border shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_12px_28px_-10px_rgba(0,0,0,0.5)]'}`}
+      style={flat ? undefined : { backgroundImage: themeStyles.glow }}
     >
       {/* 1. Header: Icon + Uppercase Label */}
       <div className="flex items-center justify-between gap-2">

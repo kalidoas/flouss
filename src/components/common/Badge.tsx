@@ -17,15 +17,15 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   const variantStyles = {
     emerald:
-      'bg-positive text-positive dark:bg-positive/40 dark:text-positive border-positive/60 dark:border-positive/40',
+      'bg-positive/10 text-positive dark:bg-positive/15 dark:text-positive border-positive/20 dark:border-positive/25',
     amber:
-      'bg-warning text-warning dark:bg-warning/40 dark:text-warning border-warning/60 dark:border-warning/40',
+      'bg-warning/10 text-warning dark:bg-warning/15 dark:text-warning border-warning/20 dark:border-warning/25',
     rose:
-      'bg-negative text-negative dark:bg-negative/40 dark:text-negative border-negative/60 dark:border-negative/40',
+      'bg-negative/10 text-negative dark:bg-negative/15 dark:text-negative border-negative/20 dark:border-negative/25',
     blue:
-      'bg-info text-info dark:bg-info/40 dark:text-info border-info/60 dark:border-info/40',
+      'bg-info/10 text-info dark:bg-info/15 dark:text-info border-info/20 dark:border-info/25',
     purple:
-      'bg-accent text-accent dark:bg-accent/40 dark:text-accent border-accent/60 dark:border-accent/40',
+      'bg-accent/10 text-accent dark:bg-accent/15 dark:text-accent border-accent/20 dark:border-accent/25',
     slate:
       'bg-surface-3 text-muted dark:bg-surface-3 text-muted border-border',
   };

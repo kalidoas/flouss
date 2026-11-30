@@ -863,3 +863,33 @@ html[data-animations='off'] *::after {
   .flouss-balance-coin { animation: none; }
   .flouss-auth-coin-shell { transform: none; transition: none; opacity: 1; }
 }
+
+/* Keep the dashboard coin fully inside its card at every breakpoint and in RTL. */
+.flouss-balance-hero .flouss-balance-scene {
+  top: 50%;
+  inset-inline-end: 0;
+  width: min(48%, 220px);
+  height: min(100%, 220px);
+  transform: translateY(-50%);
+}
+.flouss-balance-hero .flouss-balance-coin {
+  inset: auto;
+  top: 50%;
+  inset-inline-end: 3%;
+  width: clamp(96px, 10vw, 120px);
+  transform: translate3d(0, -50%, 36px) rotateX(12deg) rotateY(-20deg);
+}
+@keyframes flouss-coin-drift {
+  0%, 100% { transform: translate3d(0, -50%, 36px) rotateY(-12deg) rotateX(5deg); }
+  50% { transform: translate3d(0, calc(-50% - 8px), 36px) rotateY(12deg) rotateX(-3deg); }
+}
+@media (max-width: 767px) {
+  .flouss-balance-hero .flouss-balance-scene {
+    width: min(46%, 160px);
+    height: 112px;
+  }
+  .flouss-balance-hero .flouss-balance-coin {
+    inset-inline-end: 4%;
+    width: clamp(68px, 20vw, 78px);
+  }
+}

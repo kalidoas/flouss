@@ -109,7 +109,7 @@ export const HistoryPage: React.FC = () => {
   const sortedDates = Object.keys(groupedTransactions).sort((a, b) => b.localeCompare(a));
 
   return (
-    <div className="max-w-[1280px] mx-auto space-y-5 animate-page select-text pb-8">
+    <div className="w-full min-w-0 max-w-[1280px] mx-auto space-y-5 animate-page select-text pb-8">
       {/* Page Title & Excel Export */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -132,7 +132,7 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* 3-Column Bento Metric Bar with Subtle Radial Corner Glows */}
-      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 shadow-xs dark:bg-surface/5 dark:backdrop-blur-xl dark:border-border/10 relative overflow-hidden dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)]">
+      <div className="min-w-0 rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 relative overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border/[0.06] rtl:sm:divide-x-reverse gap-y-4 sm:gap-y-0">
           {/* Total In */}
           <div className="sm:px-4 first:ps-0 last:pe-0">
@@ -174,13 +174,13 @@ export const HistoryPage: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-4 pt-3 border-t border-border/[0.05] text-[11px] text-muted">
+        <p className="mt-4 pt-3 border-t border-border/[0.05] text-[11px] text-muted break-words">
           {translations[language].summaryScopes.history}
         </p>
       </div>
 
       {/* Unified Filter Bar (Single Horizontal Glass Container) */}
-      <div className="relative z-50 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 p-3 shadow-xl space-y-2.5">
+      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 space-y-2.5">
         <div className="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
           {/* Search Input */}
           <div className="relative min-w-[220px] flex-1">
@@ -231,7 +231,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('all')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'all'
-                ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text font-semibold shadow-xs'
+                ? 'bg-accent text-accent-contrast font-semibold shadow-xs'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -241,7 +241,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('expense')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'expense'
-                ? 'bg-negative/20 text-negative dark:text-negative border border-negative/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -251,7 +251,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('income')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'income'
-                ? 'bg-positive/20 text-positive dark:text-positive border border-positive/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -261,7 +261,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('contribution')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'contribution'
-                ? 'bg-info/20 text-info dark:text-info border border-info/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -271,7 +271,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('adjustment')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'adjustment'
-                ? 'bg-accent/20 text-accent dark:text-accent border border-accent/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -281,7 +281,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('transfer')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'transfer'
-                ? 'bg-surface-2 text-content border border-border font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted hover:text-content'
             }`}
           >
@@ -292,7 +292,7 @@ export const HistoryPage: React.FC = () => {
 
       {/* Date-Grouped Financial Ledger List */}
       {sortedDates.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 text-center">
+        <div className="p-8 rounded-2xl border border-border-subtle bg-surface text-center">
           <EmptyState
             icon={<Receipt className="w-6 h-6 text-accent" />}
             title={t.noTransactionsFound}
@@ -322,7 +322,7 @@ export const HistoryPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 divide-y divide-border/[0.05] overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+                <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border overflow-hidden">
                   {dayTransactions.map((tx: Transaction) => (
                     <TransactionItem
                       key={tx.id}
