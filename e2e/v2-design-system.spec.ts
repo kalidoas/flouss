@@ -77,6 +77,7 @@ test.describe('V2 design system pages', () => {
           : { income: /Income Management/, expenses: /Expenses Details/, categories: /Categories & Goals/, history: /Transaction History/ };
         for (const screen of SCREENS) {
           await page.evaluate(seedScreen, { locale, theme, screen });
+          await expect(page.locator('[data-testid="global-quick-add"]:visible')).toHaveCount(1);
           if (screen === 'dashboard') {
             await expect(page.locator('main .animate-page')).toBeVisible({ timeout: 10000 });
           } else {
@@ -94,6 +95,10 @@ test.describe('V2 design system pages', () => {
           }, { expectedScreen: screen === 'history' ? 'history' : screen, expectedTheme: theme }, { timeout: 10000 });
           await page.waitForTimeout(450);
           if (screen === 'income') await expect(page.getByText(/9\s*400/).first()).toBeVisible();
+          if (screen === 'income') {
+            await expect(page.getByRole('button', { name: locale === 'ar' ? 'تحصيل' : 'Receive', exact: true })).toHaveCount(1);
+            await expect(page.getByRole('button', { name: /Add Income|إضافة مدخول|تسجيل مدخول/ })).toHaveCount(0);
+          }
           if (screen === 'expenses') await expect(page.getByText('2', { exact: true }).first()).toBeVisible();
           await page.screenshot({ path: `${folder}/${test.info().project.name}-${screen}-${locale}-${theme}.png` });
         }

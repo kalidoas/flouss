@@ -145,17 +145,6 @@ export const IncomePage: React.FC = () => {
             <Layers className="w-3.5 h-3.5 text-muted" />
             <span>{t.newSource}</span>
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setPrefilledSourceId(undefined);
-              setIsAddIncomeOpen(true);
-            }}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-surface text-text font-semibold px-5 py-2 text-sm shadow-sm hover:bg-surface-2 transition-all active:scale-[0.98]"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>{t.newIncome}</span>
-          </button>
         </div>
       </div>
 
