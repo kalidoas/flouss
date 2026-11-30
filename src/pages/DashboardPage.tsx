@@ -15,6 +15,10 @@ import { useDashboardHeader } from '../components/layout/DashboardHeaderContext'
 import { RunwayGauge } from '../components/dashboard/RunwayGauge';
 import { translations } from '../i18n/translations';
 import { WeeklyReviewCard } from '../components/dashboard/WeeklyReviewCard';
+import { BentoMonthlyPulse } from '../components/dashboard/BentoMonthlyPulse';
+import { BentoSafeToSpend } from '../components/dashboard/BentoSafeToSpend';
+import { BentoSavingsGoals } from '../components/dashboard/BentoSavingsGoals';
+import { BentoRecentTransactions } from '../components/dashboard/BentoRecentTransactions';
 
 export const DashboardPage: React.FC = () => {
   const {
@@ -80,9 +84,17 @@ export const DashboardPage: React.FC = () => {
           className="grid grid-cols-1 min-[1100px]:grid-cols-12 gap-5 min-w-0 items-start"
           dir={language === 'ar' ? 'rtl' : 'ltr'}
         >
-          {/* Main Column (7 cols): Balance hero, KPIs, Recent */}
+          {/* Main Column (7 cols): Balance hero, Pulse + Safe-to-Spend, Recent */}
           <div className="min-[1100px]:col-span-7 flex flex-col gap-5 min-w-0">
             <DashboardHero selectedMonth={safeMonth} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 min-w-0">
+              <BentoMonthlyPulse selectedMonth={safeMonth} />
+              <BentoSafeToSpend selectedMonth={safeMonth} />
+            </div>
+            <BentoRecentTransactions
+              selectedMonth={safeMonth}
+              onViewAll={() => setActiveScreen('history')}
+            />
             <RunwayGauge
               initialBalance={initialBalance}
               transactions={txList}
@@ -90,8 +102,9 @@ export const DashboardPage: React.FC = () => {
             />
           </div>
 
-          {/* Side Column (5 cols): Today, pinned note, bills, insights */}
+          {/* Side Column (5 cols): Goals, Today, pinned note, bills, insights */}
           <div className="min-[1100px]:col-span-5 flex flex-col gap-5 min-w-0">
+            <BentoSavingsGoals />
             <DashboardTodayCard />
             <DashboardPinnedNote />
             <WeeklyReviewCard onOpen={() => setActiveScreen('history')} />
