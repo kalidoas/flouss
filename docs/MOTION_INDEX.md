@@ -16,7 +16,7 @@ One signature moment per screen. The product specification and eligibility rules
 | History | Swipe row action | `src/motion/SwipeRow.tsx` | 200ms |
 | Categories | Shared-card detail transition | `src/motion/SharedCard.tsx` | 320ms |
 | Budgets | Pace indicator fill | `src/motion/Indicator.tsx` | 320ms |
-| Accounts | Staggered account-balance card entrance | `src/pages/AccountsPage.tsx` | 200ms |
+| Accounts | Stacked wallet handoff shows outgoing and incoming transfer amounts | `src/pages/AccountsPage.tsx` | 320ms |
 | Goals | Goal reached moment | `src/components/goals/GoalReachedMoment.tsx` | 320ms |
 | Debts | Balance roll | `src/motion/BalanceRoll.tsx` | 320ms |
 | Subscriptions / Recurring | Staggered row entrance | `src/motion/Stagger.tsx` | 200ms |

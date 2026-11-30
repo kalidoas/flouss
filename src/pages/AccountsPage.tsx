@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeftRight, Banknote, Plus, Trash2, Wallet } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 import { FinancialAccountType } from '../types';
@@ -36,6 +36,18 @@ export const AccountsPage: React.FC = () => {
   const [toAccountId, setToAccountId] = useState(accounts[1]?.id ?? '');
   const [transferAmount, setTransferAmount] = useState('');
   const [transferNote, setTransferNote] = useState('');
+  const [transferFeedback, setTransferFeedback] = useState<{
+    id: number;
+    fromAccountId: string;
+    toAccountId: string;
+    amount: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!transferFeedback) return;
+    const timeout = window.setTimeout(() => setTransferFeedback(null), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [transferFeedback]);
 
   const getAccountName = (account: (typeof accounts)[number]) => account.isPrimary ? t.cash : account.name;
 
@@ -62,14 +74,21 @@ export const AccountsPage: React.FC = () => {
 
   const handleTransfer = (event: React.FormEvent) => {
     event.preventDefault();
+    const amount = Number(transferAmount.replace(',', '.')) || 0;
     const success = transferBetweenFinancialAccounts({
       fromAccountId,
       toAccountId,
-      amount: Number(transferAmount.replace(',', '.')) || 0,
+      amount,
       note: transferNote,
     });
     showToast({ message: success ? t.transferSuccess : t.transferInvalid });
     if (success) {
+      setTransferFeedback({
+        id: Date.now(),
+        fromAccountId,
+        toAccountId,
+        amount,
+      });
       setTransferAmount('');
       setTransferNote('');
       setShowTransfer(false);
@@ -106,22 +125,45 @@ export const AccountsPage: React.FC = () => {
         <p className="rounded-2xl border border-border-subtle bg-surface p-5 text-sm text-muted">{t.noFinancialAccounts}</p>
       ) : (
         <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={t.financialAccountsTitle}>
-          {accounts.map((account, index) => (
-            <motion.article key={account.id} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={reducedMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.2, delay: reducedMotion ? 0 : Math.min(index * 0.03, 0.21) }} className="rounded-2xl border border-border-subtle bg-surface p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                  {account.type === 'cash' ? <Banknote className="h-5 w-5" /> : <Wallet className="h-5 w-5" />}
+          {accounts.map((account) => (
+            <div key={account.id} className="relative" style={{ paddingBlockStart: '0.5rem' }}>
+              <div aria-hidden="true" className="absolute h-4 rounded-t-2xl border border-border-subtle bg-surface-raised" style={{ insetInlineStart: '1rem', insetInlineEnd: '1rem', insetBlockStart: 0 }} />
+              <div aria-hidden="true" className="absolute h-4 rounded-t-2xl border border-border-subtle bg-surface" style={{ insetInlineStart: '0.5rem', insetInlineEnd: '0.5rem', insetBlockStart: '0.25rem' }} />
+              <article className="relative rounded-2xl border border-border-subtle bg-surface p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                    {account.type === 'cash' ? <Banknote className="h-5 w-5" /> : <Wallet className="h-5 w-5" />}
+                  </div>
+                  <div className="flex items-start gap-1">
+                    <AnimatePresence mode="wait">
+                      {transferFeedback && (transferFeedback.fromAccountId === account.id || transferFeedback.toAccountId === account.id) && (
+                        <motion.span
+                          key={`${transferFeedback.id}-${account.id}`}
+                          data-testid={`transfer-feedback-${account.id}`}
+                          aria-hidden="true"
+                          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                          animate={reducedMotion ? undefined : { opacity: 1, y: -4 }}
+                          exit={reducedMotion ? undefined : { opacity: 0, y: -12 }}
+                          transition={{ duration: reducedMotion ? 0 : 0.32, delay: account.id === transferFeedback.toAccountId && !reducedMotion ? 0.12 : 0 }}
+                          className={`mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-xs font-semibold tabular-nums ${account.id === transferFeedback.fromAccountId ? 'border-negative/20 bg-negative/10 text-negative' : 'border-positive/20 bg-positive/10 text-positive'}`}
+                        >
+                          <span>{account.id === transferFeedback.fromAccountId ? '−' : '+'}</span>
+                          <Money amount={transferFeedback.amount} />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    {!account.isPrimary && (
+                      <button type="button" onClick={() => handleDelete(account.id)} className="min-h-11 min-w-11 rounded-xl text-muted hover:bg-negative/10 hover:text-negative" aria-label={t.deleteFinancialAccount} title={t.deleteFinancialAccount}>
+                        <Trash2 className="mx-auto h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
-                {!account.isPrimary && (
-                  <button type="button" onClick={() => handleDelete(account.id)} className="min-h-11 min-w-11 rounded-xl text-muted hover:bg-negative/10 hover:text-negative" aria-label={t.deleteFinancialAccount} title={t.deleteFinancialAccount}>
-                    <Trash2 className="mx-auto h-4 w-4" />
-                  </button>
-                )}
-              </div>
-              <h2 className="mt-4 truncate text-base font-semibold text-content">{getAccountName(account)}</h2>
-              <p className="mt-1 text-xs text-muted">{t[account.type]}</p>
-              <Money amount={balances[account.id] ?? 0} className="mt-4 block text-2xl font-bold tabular-nums text-content" />
-            </motion.article>
+                <h2 className="mt-4 truncate text-base font-semibold text-content">{getAccountName(account)}</h2>
+                <p className="mt-1 text-xs text-muted">{t[account.type]}</p>
+                <Money amount={balances[account.id] ?? 0} className="mt-4 block text-2xl font-bold tabular-nums text-content" />
+              </article>
+            </div>
           ))}
         </section>
       )}
