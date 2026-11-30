@@ -65,11 +65,8 @@ export const IncomePage: React.FC = () => {
     return true;
   });
 
-  // Active income sources count
-  const activeSourcesCount = useMemo(() => {
-    return sourceStats.filter(stat => stat.count > 0).length;
-  }, [sourceStats]);
-
+  // Income totals per source for the selected period
+  const sourceStats = incomeSources.map((source: IncomeSource) => {
     const txForSource = allIncomeTransactions.filter((tx: Transaction) => {
       if (tx.sourceId !== source.id) return false;
       if (selectedMonth !== 'all' && !isTransactionInMonth(tx.date, selectedMonth)) return false;
