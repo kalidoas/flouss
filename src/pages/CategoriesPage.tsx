@@ -136,7 +136,7 @@ export const CategoriesPage: React.FC = () => {
       </div>
 
       {/* Non-sticky Glass Toolbar: Filter Tabs + Search + Group Popover (No bleed-through or overlap) */}
-      <div className="rounded-2xl bg-surface p-3 sm:p-4 border border-border-subtle shadow-xs dark:bg-surface/5 dark:backdrop-blur-2xl dark:border-border/10 space-y-3">
+      <div className="rounded-2xl bg-surface p-3 sm:p-4 border border-border-subtle space-y-3">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           {/* Segmented Tab Control */}
           <div className="flex flex-wrap items-center gap-1 p-1 bg-canvas/[0.04] dark:bg-surface/[0.04] rounded-full border border-border/[0.06] dark:border-border/[0.06]">

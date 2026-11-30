@@ -187,8 +187,7 @@ export const ExpensesPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Total Expenses Card */}
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)] flex items-center justify-between"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(244,63,94,0.15), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6 flex items-center justify-between"
         >
           <div>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted block mb-1.5">
@@ -212,8 +211,7 @@ export const ExpensesPage: React.FC = () => {
 
         {/* Total Operations Count Card */}
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)] flex items-center justify-between"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(99,102,241,0.12), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6 flex items-center justify-between"
         >
           <div>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted block mb-1.5">
@@ -237,7 +235,7 @@ export const ExpensesPage: React.FC = () => {
       </p>
 
       {/* Filter and Search Bar */}
-      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 sm:p-4 shadow-xs dark:bg-surface/5 dark:backdrop-blur-xl dark:border-border/10">
+      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 sm:p-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Scope Toggle: This Month vs All Time + Month Picker + Category Popover */}
           <div className="flex flex-wrap items-center gap-2 relative z-50">
@@ -299,7 +297,7 @@ export const ExpensesPage: React.FC = () => {
 
       {/* Date-Grouped Expenses List */}
       {groupedByDate.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 text-center">
+        <div className="p-8 rounded-2xl border border-border-subtle bg-surface text-center">
           <EmptyState
             title={t.noExpensesFound}
             description={t.noExpensesYet}
@@ -349,7 +347,7 @@ export const ExpensesPage: React.FC = () => {
                 </div>
 
                 {/* Day's Expenses Cards */}
-                <div className="rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 divide-y divide-border/[0.05] overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+                <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border overflow-hidden">
                   {items.map((tx) => {
                     const cat = categories.find((c) => c.id === tx.categoryId);
                     const subCat = cat?.subcategories?.find((s) => s.id === tx.subCategoryId);

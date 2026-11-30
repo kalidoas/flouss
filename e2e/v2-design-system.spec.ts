@@ -77,6 +77,16 @@ test.describe('V2 design system pages', () => {
         for (const screen of SCREENS) {
           await page.evaluate(seedScreen, { locale, theme, screen });
           await expect(page.getByRole('heading', { name: headings[screen] })).toBeVisible({ timeout: 10000 });
+          await page.waitForFunction(({ expectedScreen, expectedTheme }) => {
+            const store = (window as any).useAppStore;
+            const main = document.querySelector('main');
+            const pageContent = main?.querySelector('.animate-page');
+            return store?.getState?.().activeScreen === expectedScreen
+              && store?.getState?.().authGate === 'app'
+              && (main?.innerText.trim().length || 0) > 100
+              && (!pageContent || getComputedStyle(pageContent).opacity === '1')
+              && document.documentElement.classList.contains('dark') === (expectedTheme === 'dark');
+          }, { expectedScreen: screen === 'history' ? 'history' : screen, expectedTheme: theme }, { timeout: 10000 });
           await page.waitForTimeout(450);
           if (screen === 'income') await expect(page.getByText(/9\s*400/).first()).toBeVisible();
           if (screen === 'expenses') await expect(page.getByText('2', { exact: true }).first()).toBeVisible();

@@ -162,8 +162,7 @@ export const IncomePage: React.FC = () => {
       {/* Summary KPI Cards with Emerald Corner Glow */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)]"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(52,211,153,0.15), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6"
         >
           <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-muted mb-2">
             <span>
@@ -182,8 +181,7 @@ export const IncomePage: React.FC = () => {
         </div>
 
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)]"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(99,102,241,0.12), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6"
         >
           <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-muted mb-2">
             <span>{t.allTimeIncome}</span>
@@ -217,7 +215,7 @@ export const IncomePage: React.FC = () => {
             return (
               <div
                 key={source.id}
-                className="p-4 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 hover:border-border/20 transition-all flex items-center justify-between gap-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] group"
+                className="p-4 rounded-2xl border border-border-subtle bg-surface hover:bg-surface-2 transition-colors flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
@@ -254,7 +252,7 @@ export const IncomePage: React.FC = () => {
           })}
         </div>
 
-        <details className="mt-3 rounded-2xl border border-border/10 bg-surface/5 backdrop-blur-xl px-4 py-1">
+        <details className="mt-3 rounded-2xl border border-border-subtle bg-surface px-4 py-1">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-xs font-semibold text-muted">
             <span>{t.newSource}</span>
             <Plus className="h-4 w-4 text-accent" />
@@ -342,7 +340,7 @@ export const IncomePage: React.FC = () => {
                   + <Money amount={group.total} />
                 </span>
               </div>
-              <div className="rounded-2xl bg-surface/5 border border-border/10 overflow-hidden divide-y divide-border/[0.05] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+              <div className="rounded-2xl border border-border-subtle bg-surface overflow-hidden divide-y divide-border">
                 {group.transactions.map((tx: Transaction) => (
                   <TransactionItem
                     key={tx.id}

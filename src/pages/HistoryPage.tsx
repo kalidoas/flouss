@@ -132,7 +132,7 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* 3-Column Bento Metric Bar with Subtle Radial Corner Glows */}
-      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 shadow-xs dark:bg-surface/5 dark:backdrop-blur-xl dark:border-border/10 relative overflow-hidden dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)]">
+      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 relative overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border/[0.06] rtl:sm:divide-x-reverse gap-y-4 sm:gap-y-0">
           {/* Total In */}
           <div className="sm:px-4 first:ps-0 last:pe-0">
@@ -180,7 +180,7 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* Unified Filter Bar (Single Horizontal Glass Container) */}
-      <div className="relative z-50 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 p-3 shadow-xl space-y-2.5">
+      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 space-y-2.5">
         <div className="flex flex-col lg:flex-row gap-2.5 items-stretch lg:items-center justify-between">
           {/* Search Input */}
           <div className="relative min-w-[220px] flex-1">
@@ -292,7 +292,7 @@ export const HistoryPage: React.FC = () => {
 
       {/* Date-Grouped Financial Ledger List */}
       {sortedDates.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 text-center">
+        <div className="p-8 rounded-2xl border border-border-subtle bg-surface text-center">
           <EmptyState
             icon={<Receipt className="w-6 h-6 text-accent" />}
             title={t.noTransactionsFound}
@@ -322,7 +322,7 @@ export const HistoryPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 divide-y divide-border/[0.05] overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+                <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border overflow-hidden">
                   {dayTransactions.map((tx: Transaction) => (
                     <TransactionItem
                       key={tx.id}
