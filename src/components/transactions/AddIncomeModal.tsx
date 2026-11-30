@@ -243,7 +243,7 @@ export const AddIncomeModal: React.FC<AddIncomeModalProps> = ({
             variant="income"
             fullWidth
             icon={<Check className="w-4 h-4 stroke-[2.5]" />}
-            className="min-h-[48px] text-sm font-bold bg-positive hover:bg-positive text-accent-contrast"
+            className="min-h-[48px] text-sm font-bold bg-positive hover:bg-positive !text-accent-contrast"
           >
             {t.saveIncome}
           </Button>
