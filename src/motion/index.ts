@@ -9,7 +9,7 @@ export * from './KineticHeadline';
 export * from './Indicator';
 export * from './SwipeRow';
 export * from './Tilt3D';
-export * from './Coin3D';
+// Removed Coin3D export
 export * from './Reveal';
 export * from './Stagger';
 export * from './AnimatedNumber';

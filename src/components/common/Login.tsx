@@ -27,7 +27,6 @@ import {
 } from 'lucide-react';
 import { Language } from '../../types';
 import { KineticHeadline } from '../../motion/KineticHeadline';
-import { Coin3D } from '../../motion/Coin3D';
 
 const POPUP_BLOCKED_CODES = new Set([
   'auth/popup-blocked',
@@ -57,17 +56,6 @@ export const Login: React.FC = () => {
   const [sendingReset, setSendingReset] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const coinRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const coin = coinRef.current;
-    if (!coin || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      coin.classList.toggle('is-visible', entry.isIntersecting);
-    }, { threshold: 0.15 });
-    observer.observe(coin);
-    return () => observer.disconnect();
-  }, []);
 
   // Clear any stale account hint on mount (no prefilling from localStorage)
   useEffect(() => {
@@ -290,7 +278,6 @@ export const Login: React.FC = () => {
             <div className="flouss-auth-rule mt-5 h-px w-20" />
           </div>
           <div aria-hidden="true" className="flouss-auth-orbit absolute inset-x-0 bottom-0 h-[360px] overflow-hidden">
-            <div ref={coinRef} className="flouss-auth-coin-shell"><Coin3D className="flouss-auth-coin-scene" /></div>
             <div className="flouss-auth-orbit-ring flouss-auth-orbit-ring-one" />
             <div className="flouss-auth-orbit-ring flouss-auth-orbit-ring-two" />
             <div className="flouss-auth-orbit-floor" />

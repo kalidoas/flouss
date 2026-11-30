@@ -11,8 +11,23 @@ import { getNetPresentation } from '../../utils/dashboard';
 import { translations } from '../../i18n/translations';
 import { ArrowDownRight, ArrowUpRight, Pencil, PiggyBank, TrendingDown, TrendingUp } from 'lucide-react';
 import { GrainyHeroBackdrop } from '../backgrounds/GrainyHeroBackdrop';
+<<<<<<< HEAD
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { BudgetRing } from './BudgetRing';
+=======
+import { useMotionPrefs } from '../../motion/useMotionPrefs';
+
+export type DisplayCurrency = 'MAD' | 'EUR' | 'USD';
+
+/** Static display-only conversion rates from MAD. */
+export const STATIC_FX_RATES: Record<DisplayCurrency, number> = {
+  MAD: 1,
+  EUR: 0.092,
+  USD: 0.1,
+} as const;
+
+const DISPLAY_CURRENCIES: readonly DisplayCurrency[] = ['MAD', 'EUR', 'USD'];
+>>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
 
 interface Props {
   selectedMonth: string;
@@ -24,6 +39,13 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   const txList = transactions || [];
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [contributionOpen, setContributionOpen] = useState(false);
+<<<<<<< HEAD
+=======
+  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>('MAD');
+  const [tiltPermissionNeeded, setTiltPermissionNeeded] = useState(false);
+  const [tiltActive, setTiltActive] = useState(false);
+
+>>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
   const balanceCardRef = useRef<HTMLDivElement>(null);
   const t = translations[language].dashboard;
   const tCommon = translations[language].common;
@@ -59,6 +81,90 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   const deltaPercent = openingBalance !== 0 ? Math.round((delta / Math.abs(openingBalance)) * 100) : 0;
   const deltaPositive = delta >= 0;
 
+<<<<<<< HEAD
+=======
+  const convertedBalance = summary.balance * STATIC_FX_RATES[displayCurrency];
+  const [odometerValue, setOdometerValue] = useState<number>(convertedBalance);
+
+  // Odometer count-up once on first non-zero balance reveal
+  useEffect(() => {
+    if (reducedMotion || emptyState || !Number.isFinite(convertedBalance) || convertedBalance === 0) {
+      setOdometerValue(convertedBalance);
+      return;
+    }
+    if (hasAnimatedOnce.current) {
+      setOdometerValue(convertedBalance);
+      return;
+    }
+    hasAnimatedOnce.current = true;
+    const duration = 320;
+    let raf = 0;
+    const startTime = performance.now();
+    setOdometerValue(0);
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setOdometerValue(convertedBalance * eased);
+      if (progress < 1) {
+        raf = requestAnimationFrame(step);
+      } else {
+        setOdometerValue(convertedBalance);
+      }
+    };
+    raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(raf);
+      setOdometerValue(convertedBalance);
+    };
+  }, [convertedBalance, reducedMotion, emptyState]);
+
+  // DeviceOrientation tilt on mobile (with iOS permission detection)
+  useEffect(() => {
+    if (reducedMotion || typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) return;
+    const DOE = window.DeviceOrientationEvent as unknown as {
+      requestPermission?: () => Promise<'granted' | 'denied'>;
+    };
+    if (typeof DOE.requestPermission === 'function') {
+      setTiltPermissionNeeded(true);
+      return;
+    }
+    setTiltActive(true);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (!tiltActive || reducedMotion) return;
+    const onOrientation = (event: DeviceOrientationEvent) => {
+      const card = balanceCardRef.current;
+      if (!card || event.beta === null || event.gamma === null) return;
+      const tiltX = Math.max(-5, Math.min(5, ((event.beta - 40) / 45) * 5));
+      const tiltY = Math.max(-6, Math.min(6, (event.gamma / 45) * 6));
+      card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+      card.style.setProperty('--shine-x', `${50 + tiltY * 5}%`);
+      card.style.setProperty('--shine-y', `${50 - tiltX * 5}%`);
+    };
+    window.addEventListener('deviceorientation', onOrientation, { passive: true });
+    return () => window.removeEventListener('deviceorientation', onOrientation);
+  }, [tiltActive, reducedMotion]);
+
+  const requestTiltPermission = async () => {
+    try {
+      const DOE = window.DeviceOrientationEvent as unknown as {
+        requestPermission?: () => Promise<'granted' | 'denied'>;
+      };
+      if (typeof DOE?.requestPermission === 'function') {
+        const res = await DOE.requestPermission();
+        if (res === 'granted') {
+          setTiltActive(true);
+          setTiltPermissionNeeded(false);
+        }
+      }
+    } catch {
+      setTiltPermissionNeeded(false);
+    }
+  };
+
+>>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
   const selectedTransactions = useMemo(
     () => txList.filter((transaction) => isTransactionInMonth(transaction?.date, safeMonth)),
     [txList, safeMonth]
@@ -104,6 +210,7 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
         className="spotlight-card flouss-balance-hero group relative isolate overflow-hidden rounded-[24px] bg-surface dark:bg-surface-3/5 p-5 sm:p-6 border border-border-subtle dark:border-white/10 shadow-xs min-w-0 min-h-[220px] sm:min-h-[250px]"
       >
         <GrainyHeroBackdrop />
+<<<<<<< HEAD
         <div className="relative z-10 flex items-start justify-between min-w-0">
           <div className="flex flex-col gap-2 min-w-0">
             {/* Title & Edit Button */}
@@ -111,6 +218,39 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
               <h1 className="text-[13px] sm:text-xs font-semibold text-muted dark:text-muted truncate leading-tight">
                 {t.totalBalance}
               </h1>
+=======
+        <div className="relative z-10 flex flex-col gap-2 min-w-0">
+          {/* Header: Title + Privacy Toggle + Tilt/Edit */}
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <h1 className="text-[13px] sm:text-xs font-semibold text-muted truncate leading-tight">
+              {t.totalBalance}
+            </h1>
+            <div className="flex items-center gap-1 shrink-0">
+              {/* Privacy blur toggle */}
+              <button
+                type="button"
+                onClick={toggleHideBalance}
+                aria-label={isHidden ? tCommon.showAmounts : tCommon.hideAmounts}
+                title={isHidden ? tCommon.showAmounts : tCommon.hideAmounts}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:text-content hover:bg-surface-raised dark:hover:bg-white/[0.08] transition-all active:scale-95 duration-200 cursor-pointer"
+              >
+                {isHidden ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              </button>
+
+              {/* iOS DeviceOrientation permission prompt button */}
+              {tiltPermissionNeeded && !tiltActive && (
+                <button
+                  type="button"
+                  onClick={requestTiltPermission}
+                  aria-label="Enable 3D tilt"
+                  title="Enable 3D tilt"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:text-content hover:bg-surface-raised dark:hover:bg-white/[0.08] transition-all active:scale-95 duration-200 cursor-pointer"
+                >
+                  <Compass className="h-3.5 w-3.5" />
+                </button>
+              )}
+
+>>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
               {!emptyState && isCurrentMonth && (
                 <button
                   type="button"

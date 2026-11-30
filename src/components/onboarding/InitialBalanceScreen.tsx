@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { translations } from '../../i18n/translations';
-import { ArrowLeft, ArrowRight, Check, LockKeyhole, Tags } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, LockKeyhole, Tags, Wallet } from 'lucide-react';
 import { Money } from '../common/Money';
 import { KineticHeadline } from '../../motion/KineticHeadline';
-import { Coin3D } from '../../motion/Coin3D';
 
 type SetupStep = 'balance' | 'budget' | 'pin';
 
@@ -82,7 +81,7 @@ export const InitialBalanceScreen: React.FC = () => {
 
         {/* Wallet Icon with subtle glow */}
         <div className="relative mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-border-subtle bg-surface-raised text-accent-600">
-          {step === 'balance' ? <Coin3D className="flouss-onboarding-coin" /> : step === 'budget' ? <Tags className="w-7 h-7" /> : <LockKeyhole className="w-7 h-7" />}
+          {step === 'balance' ? <Wallet className="w-7 h-7" /> : step === 'budget' ? <Tags className="w-7 h-7" /> : <LockKeyhole className="w-7 h-7" />}
         </div>
 
         <KineticHeadline language={language} accent={titles[step]} className="mb-2 text-2xl sm:text-3xl font-semibold tracking-tight text-content" />
