@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flouss-cache-v6-notion';
+const CACHE_NAME = 'flouss-v2-2026-11-30';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
