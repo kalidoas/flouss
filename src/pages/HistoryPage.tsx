@@ -109,7 +109,7 @@ export const HistoryPage: React.FC = () => {
   const sortedDates = Object.keys(groupedTransactions).sort((a, b) => b.localeCompare(a));
 
   return (
-    <div className="max-w-[1280px] mx-auto space-y-5 animate-page select-text pb-8">
+    <div className="w-full min-w-0 max-w-[1280px] mx-auto space-y-5 animate-page select-text pb-8">
       {/* Page Title & Excel Export */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -132,7 +132,7 @@ export const HistoryPage: React.FC = () => {
       </div>
 
       {/* 3-Column Bento Metric Bar with Subtle Radial Corner Glows */}
-      <div className="rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 relative overflow-hidden">
+      <div className="min-w-0 rounded-2xl bg-surface border border-border-subtle p-5 sm:p-6 relative overflow-hidden">
         <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border/[0.06] rtl:sm:divide-x-reverse gap-y-4 sm:gap-y-0">
           {/* Total In */}
           <div className="sm:px-4 first:ps-0 last:pe-0">
@@ -174,7 +174,7 @@ export const HistoryPage: React.FC = () => {
           </div>
         </div>
 
-        <p className="mt-4 pt-3 border-t border-border/[0.05] text-[11px] text-muted">
+        <p className="mt-4 pt-3 border-t border-border/[0.05] text-[11px] text-muted break-words">
           {translations[language].summaryScopes.history}
         </p>
       </div>

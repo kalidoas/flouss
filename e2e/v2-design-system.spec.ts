@@ -93,6 +93,9 @@ test.describe('V2 design system pages', () => {
               && (!pageContent || getComputedStyle(pageContent).opacity === '1')
               && document.documentElement.classList.contains('dark') === (expectedTheme === 'dark');
           }, { expectedScreen: screen === 'history' ? 'history' : screen, expectedTheme: theme }, { timeout: 10000 });
+          if (mobile && screen === 'history') {
+            await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+          }
           await page.waitForTimeout(450);
           if (screen === 'income') await expect(page.getByText(/9\s*400/).first()).toBeVisible();
           if (screen === 'income') {
