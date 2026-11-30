@@ -24,6 +24,8 @@ export default {
         'accent-contrast': 'var(--accent-contrast)',
         positive: 'var(--color-positive)',
         negative: 'var(--color-negative)',
+        warning: 'var(--warning)',
+        info: 'var(--info)',
         ring: 'var(--ring)',
       },
       fontFamily: {

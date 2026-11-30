@@ -308,7 +308,7 @@ export const translations = {
       sinceStart: "Depuis le début",
       activeSources: "{count} sources actives",
       depositsLogged: "{count} versement(s) comptabilisé(s)",
-      cashIn: "Ajouter un revenu",
+      cashIn: "Encaisser",
       allMonths: "Tous les mois",
       allSources: "Toutes les sources",
       today: "Aujourd'hui",

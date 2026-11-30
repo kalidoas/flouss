@@ -72,7 +72,8 @@ export const QuickAddButton: React.FC<QuickAddButtonProps> = ({
         aria-haspopup="menu"
         aria-label={tCommon.quickAdd}
         title={tCommon.quickAdd}
-        className={`fixed bottom-6 end-6 z-[9999] h-14 w-14 items-center justify-center rounded-full flex outline-none transition-all duration-300 cursor-pointer pointer-events-auto select-none ${
+        data-testid="global-quick-add"
+        className={`fixed bottom-6 end-6 z-[9999] hidden h-14 w-14 items-center justify-center rounded-full md:flex outline-none transition-all duration-300 cursor-pointer pointer-events-auto select-none ${
           isOpen
             ? 'bg-accent rotate-45 scale-105 shadow-md'
             : 'bg-surface text-content shadow-md dark:bg-surface-3 dark:text-text-subtle hover:shadow-lg active:scale-95'

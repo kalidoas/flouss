@@ -11,7 +11,6 @@ import { getNetPresentation } from '../../utils/dashboard';
 import { translations } from '../../i18n/translations';
 import { ArrowDownRight, ArrowUpRight, Pencil, PiggyBank, TrendingDown, TrendingUp } from 'lucide-react';
 import { GrainyHeroBackdrop } from '../backgrounds/GrainyHeroBackdrop';
-import { Coin3D } from '../../motion/Coin3D';
 
 interface Props {
   selectedMonth: string;
@@ -104,7 +103,6 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
         className="spotlight-card flouss-balance-hero group relative isolate overflow-hidden rounded-[24px] bg-surface dark:bg-surface-3/5 p-5 sm:p-6 border border-border-subtle dark:border-white/10 shadow-xs min-w-0 min-h-[220px] sm:min-h-[250px]"
       >
         <GrainyHeroBackdrop />
-        <Coin3D />
         <div className="relative z-10 flex flex-col gap-2 min-w-0">
           {/* Title & Edit Button (sentence case, 15-17px, font-semibold) */}
           <div className="flex items-center justify-between gap-2 min-w-0">

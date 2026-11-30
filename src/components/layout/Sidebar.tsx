@@ -51,6 +51,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapse })
           avatarColor: 'text-content',
         }
       : null);
+  const accountName = activeAccount?.name.trim() || '';
+  const accountNameLocale = language === 'ar' ? 'ar-MA' : language === 'fr' ? 'fr-FR' : 'en-US';
+  const capitalizedAccountName = accountName
+    ? `${accountName.charAt(0).toLocaleUpperCase(accountNameLocale)}${accountName.slice(1)}`
+    : accountName;
 
   const financialItems: { id: ScreenId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'dashboard', label: t.dashboard, icon: LayoutDashboard },
@@ -249,8 +254,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapse })
           <div className="flex items-center gap-1 border-t border-border p-2">
             <button
               onClick={() => setIsProfileModalOpen(true)}
-              aria-label={activeAccount.name}
-              title={collapsed ? activeAccount.name : undefined}
+              aria-label={capitalizedAccountName}
+              title={collapsed ? capitalizedAccountName : undefined}
               className={`flex min-h-10 min-w-0 flex-1 items-center rounded-xl p-1.5 text-start transition-colors hover:bg-surface/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 collapsed ? 'justify-center' : 'justify-between gap-2 md:max-lg:justify-center'
               }`}
@@ -265,7 +270,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggleCollapse })
                 {!collapsed && (
                   <div className="min-w-0">
                     <span className="block truncate text-xs font-semibold text-content md:max-lg:hidden">
-                      {activeAccount.name}
+                      {capitalizedAccountName}
                     </span>
                   </div>
                 )}

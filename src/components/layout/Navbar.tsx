@@ -74,6 +74,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onQuickAdd }) => {
           <button
             type="button"
             onClick={onQuickAdd}
+            aria-label={tCommon.quickAdd}
+            title={tCommon.quickAdd}
+            data-testid="global-quick-add"
             className="flex h-12 w-12 items-center justify-center rounded-full bg-content text-canvas shadow-lg"
           >
             <Plus className="h-6 w-6 stroke-[2.5]" />

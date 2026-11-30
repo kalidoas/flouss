@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { Badge } from '../components/common/Badge';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '../store/useAppStore';
 import { Card } from '../components/common/Card';
@@ -186,8 +187,7 @@ export const ExpensesPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {/* Total Expenses Card */}
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)] flex items-center justify-between"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(244,63,94,0.15), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6 flex items-center justify-between"
         >
           <div>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted block mb-1.5">
@@ -211,14 +211,13 @@ export const ExpensesPage: React.FC = () => {
 
         {/* Total Operations Count Card */}
         <div
-          className="rounded-2xl bg-surface/5 p-5 sm:p-6 backdrop-blur-xl border border-border/10 relative overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-12px_rgba(0,0,0,0.6)] flex items-center justify-between"
-          style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, rgba(99,102,241,0.12), transparent 70%)' }}
+          className="rounded-2xl border border-border-subtle bg-surface p-5 sm:p-6 flex items-center justify-between"
         >
           <div>
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted block mb-1.5">
               {t.transactionsCount}
             </span>
-            <div className="text-3xl sm:text-4xl font-bold text-accent-contrast tracking-tight tabular-nums">
+            <div className="text-3xl sm:text-4xl font-bold text-content tracking-tight tabular-nums">
               {filteredExpenses.length}
             </div>
             <p className="text-xs text-muted mt-1.5 font-medium">
@@ -236,7 +235,7 @@ export const ExpensesPage: React.FC = () => {
       </p>
 
       {/* Filter and Search Bar */}
-      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 sm:p-4 shadow-xs dark:bg-surface/5 dark:backdrop-blur-xl dark:border-border/10">
+      <div className="relative z-50 rounded-2xl bg-surface border border-border-subtle p-3 sm:p-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           {/* Scope Toggle: This Month vs All Time + Month Picker + Category Popover */}
           <div className="flex flex-wrap items-center gap-2 relative z-50">
@@ -245,7 +244,7 @@ export const ExpensesPage: React.FC = () => {
                 onClick={() => setViewScope('month')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   viewScope === 'month'
-                    ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                    ? 'bg-accent text-accent-contrast shadow-xs'
                     : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
                 }`}
               >
@@ -255,7 +254,7 @@ export const ExpensesPage: React.FC = () => {
                 onClick={() => setViewScope('all')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   viewScope === 'all'
-                    ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                    ? 'bg-accent text-accent-contrast shadow-xs'
                     : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
                 }`}
               >
@@ -298,7 +297,7 @@ export const ExpensesPage: React.FC = () => {
 
       {/* Date-Grouped Expenses List */}
       {groupedByDate.length === 0 ? (
-        <div className="p-8 rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 text-center">
+        <div className="p-8 rounded-2xl border border-border-subtle bg-surface text-center">
           <EmptyState
             title={t.noExpensesFound}
             description={t.noExpensesYet}
@@ -337,9 +336,9 @@ export const ExpensesPage: React.FC = () => {
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                       {dateLabel}
                     </span>
-                    <span className="text-[11px] text-muted font-medium">
-                      ({items.length})
-                    </span>
+                    <Badge size="sm" variant="slate" className="text-[10px]">
+                      {items.length}
+                    </Badge>
                   </div>
 
                   <span className="text-xs font-bold text-negative tabular-nums">
@@ -348,7 +347,7 @@ export const ExpensesPage: React.FC = () => {
                 </div>
 
                 {/* Day's Expenses Cards */}
-                <div className="rounded-2xl bg-surface/5 backdrop-blur-xl border border-border/10 divide-y divide-border/[0.05] overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
+                <div className="rounded-2xl border border-border-subtle bg-surface divide-y divide-border overflow-hidden">
                   {items.map((tx) => {
                     const cat = categories.find((c) => c.id === tx.categoryId);
                     const subCat = cat?.subcategories?.find((s) => s.id === tx.subCategoryId);
@@ -399,9 +398,9 @@ export const ExpensesPage: React.FC = () => {
                               </h4>
 
                               <div className="mt-0.5">
-                                <span className="inline-flex max-w-full rounded-full bg-canvas/[0.04] dark:bg-surface/[0.04] border border-border/[0.06] dark:border-border/[0.06] px-2 py-0.5 text-[10px] font-medium text-muted dark:text-muted truncate">
+                                <Badge size="sm" variant="slate" className="text-[10px] truncate">
                                   {catName}
-                                </span>
+                                </Badge>
                               </div>
                             </div>
                           </div>
