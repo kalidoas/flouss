@@ -48,24 +48,7 @@ export const IncomePage: React.FC = () => {
   // Filter only income transactions
   const allIncomeTransactions = (transactions || []).filter((tx: Transaction) => tx?.type === 'income');
 
-  const activeSourcesCount = useMemo(() => {
-    return incomeSources.filter(source => {
-      return allIncomeTransactions.some(tx => tx.sourceId === source.id);
-    }).length;
-  }, [incomeSources, allIncomeTransactions]);
-
-  // Income transactions filtered by month and source
-  const filteredIncomeTransactions = allIncomeTransactions.filter((tx: Transaction) => {
-    if (selectedMonth !== 'all' && !isTransactionInMonth(tx.date, selectedMonth)) {
-      return false;
-    }
-    if (selectedSourceFilter !== 'all' && tx.sourceId !== selectedSourceFilter) {
-      return false;
-    }
-    return true;
-  });
-
-  // Income totals per source for the selected period
+  // Calculate total earned per source for the selected period
   const sourceStats = incomeSources.map((source: IncomeSource) => {
     const txForSource = allIncomeTransactions.filter((tx: Transaction) => {
       if (tx.sourceId !== source.id) return false;
@@ -81,6 +64,22 @@ export const IncomePage: React.FC = () => {
       total,
       count,
     };
+  });
+
+  // Active income sources count
+  const activeSourcesCount = useMemo(() => {
+    return sourceStats.filter(stat => stat.count > 0).length;
+  }, [sourceStats]);
+
+  // Income transactions filtered by month and source
+  const filteredIncomeTransactions = allIncomeTransactions.filter((tx: Transaction) => {
+    if (selectedMonth !== 'all' && !isTransactionInMonth(tx.date, selectedMonth)) {
+      return false;
+    }
+    if (selectedSourceFilter !== 'all' && tx.sourceId !== selectedSourceFilter) {
+      return false;
+    }
+    return true;
   });
 
   // Total for the selected period with exact currency arithmetic
