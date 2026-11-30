@@ -49,6 +49,9 @@ export const Header: React.FC = () => {
   )
     .trim()
     .split(/\s+/)[0];
+  const capitalizedFirstName = firstName
+    ? `${firstName.charAt(0).toLocaleUpperCase(getIntlLocale(language))}${firstName.slice(1)}`
+    : firstName;
   const now = new Date();
   const greetingTemplate =
     now.getHours() < 12
@@ -59,7 +62,7 @@ export const Header: React.FC = () => {
   const greeting = (
     <>
       {greetingTemplate.split('{firstName}')[0]}
-      <bdi>{firstName}</bdi>
+      <bdi>{capitalizedFirstName}</bdi>
       {greetingTemplate.split('{firstName}')[1] ?? ''}
     </>
   );
@@ -200,7 +203,7 @@ export const Header: React.FC = () => {
       className="sticky top-0 z-30 border-b border-border bg-surface px-3 py-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 lg:px-8"
       style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
     >
-      <div className="mx-auto flex min-h-11 max-w-[1280px] items-center justify-between gap-2 sm:gap-3">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 sm:gap-3">
         {/* ── Start Section: Hamburger (always top-left LTR, top-right RTL) + Back Button (only on child views) ── */}
         <div className="flex items-center gap-1.5 shrink-0">
           {/* Consistent Hamburger (☰) button for mobile drawer */}
@@ -245,29 +248,22 @@ export const Header: React.FC = () => {
 
         {/* ── Center Section: Dynamic Island or Month Switcher on Dashboard ── */}
         <div className="flex flex-1 items-center justify-center min-w-0 px-1">
-          {isDashboard ? (
-            <div className="flex items-center justify-center">
-              {monthSwitch}
-            </div>
-          ) : (
-            <div className="flex items-center justify-center">
-              <DynamicIsland />
-            </div>
-          )}
+          <DynamicIsland />
         </div>
 
         {/* ── End Section: Privacy mode, Theme switch & Desktop Language Selector ── */}
         <div className="flex items-center gap-1.5 shrink-0">
+          {isDashboard && <div className="hidden md:block">{monthSwitch}</div>}
           {privacyButton}
           {themeButton}
           {languageSwitch}
-          {isDashboard && (
-            <div className="hidden lg:block">
-              <DynamicIsland />
-            </div>
-          )}
         </div>
       </div>
+      {isDashboard && (
+        <div className="flex justify-center pt-1 md:hidden">
+          {monthSwitch}
+        </div>
+      )}
     </header>
   );
 };

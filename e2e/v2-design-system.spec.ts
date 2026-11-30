@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const LOCALES = ['en', 'ar'] as const;
 const THEMES = ['light', 'dark'] as const;
-const SCREENS = ['income', 'expenses', 'categories', 'history'] as const;
+const SCREENS = ['dashboard', 'income', 'expenses', 'categories', 'history'] as const;
 
 const prepareDemo = ({ locale, theme }: { locale: string; theme: string }) => {
   localStorage.setItem('flouss_manual_language_selected', 'true');
@@ -36,7 +36,8 @@ const seedScreen = ({ locale, theme, screen }: { locale: string; theme: string; 
   store?.setState?.({
     authGate: 'app', loadingAuth: false, hasSeenWelcome: true, hasSetInitialBalance: true,
     isPinVerified: true, isPinUnlocked: true,
-    firebaseUser: { uid: 'design-demo', email: 'demo@flouss.live', emailVerified: true },
+    firebaseUser: { uid: 'design-demo', email: 'demo@flouss.live', displayName: 'khalid', emailVerified: true },
+    accounts: [],
     activeAccountId: 'design-demo', activeScreen: screen, language: locale,
     userProfile: { uid: 'design-demo', email: 'demo@flouss.live', displayName: 'Design Demo', hasSeenWelcome: true, hasSetInitialBalance: true, hasPin: false, language: locale, currency: 'MAD' },
     hideBalance: false, isBalanceHidden: false, initialBalance: 6200, balance: 6200,
@@ -60,7 +61,7 @@ const seedScreen = ({ locale, theme, screen }: { locale: string; theme: string; 
 test.describe('V2 design system pages', () => {
   for (const locale of LOCALES) {
     for (const theme of THEMES) {
-      test(`income, expenses, categories, history ${locale}/${theme}`, async ({ page }) => {
+      test(`dashboard and finance pages ${locale}/${theme}`, async ({ page }) => {
         const mobile = test.info().project.name === 'webkit-iphone';
         await page.setViewportSize(mobile ? { width: 393, height: 852 } : { width: 1280, height: 800 });
         await page.addInitScript(prepareDemo, { locale, theme });
@@ -71,12 +72,16 @@ test.describe('V2 design system pages', () => {
           if (store) store.getState().initAuthSession = async () => undefined;
         });
         const folder = 'qa/feat-v2-design-system';
-        const headings: Record<typeof SCREENS[number], RegExp> = locale === 'ar'
+        const headings: Record<Exclude<typeof SCREENS[number], 'dashboard'>, RegExp> = locale === 'ar'
           ? { income: /إدارة المداخيل/, expenses: /تفاصيل المصاريف/, categories: /الفئات وأهداف الادخار/, history: /سجل المعاملات/ }
           : { income: /Income Management/, expenses: /Expenses Details/, categories: /Categories & Goals/, history: /Transaction History/ };
         for (const screen of SCREENS) {
           await page.evaluate(seedScreen, { locale, theme, screen });
-          await expect(page.getByRole('heading', { name: headings[screen] })).toBeVisible({ timeout: 10000 });
+          if (screen === 'dashboard') {
+            await expect(page.locator('main .animate-page')).toBeVisible({ timeout: 10000 });
+          } else {
+            await expect(page.getByRole('heading', { name: headings[screen] })).toBeVisible({ timeout: 10000 });
+          }
           await page.waitForFunction(({ expectedScreen, expectedTheme }) => {
             const store = (window as any).useAppStore;
             const main = document.querySelector('main');
