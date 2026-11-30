@@ -12,6 +12,7 @@ import {
   getIncomeSubSourceName,
   translateCategoryText,
 } from '../../utils/i18nHelpers';
+import { Badge } from '../common/Badge';
 import { Trash2, AlertTriangle, ArrowLeftRight } from 'lucide-react';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
@@ -224,12 +225,12 @@ export const TransactionItem: React.FC<TransactionItemProps> = ({
                 <h4 className="min-w-0 flex-1 text-xs sm:text-sm font-medium text-content truncate">
                   {details.title}
                 </h4>
-                <span
-                  title={transaction.type === 'adjustment' ? translations[language].summaryScopes.adjustment : undefined}
-                  className={`shrink-0 flex-shrink-0 whitespace-nowrap text-caption font-medium px-1.5 py-0.5 rounded-control border ${details.badgeBg} ${transaction.type === 'adjustment' ? 'bg-accent/10 text-accent dark:text-accent border-accent/30' : ''}`}
+                <Badge
+                  className={`shrink-0 flex-shrink-0 whitespace-nowrap text-caption ${transaction.type === 'adjustment' ? 'bg-accent/10 text-accent dark:text-accent border-accent/30' : ''}`}
+                  variant={transaction.type === 'income' ? 'emerald' : transaction.type === 'expense' ? 'rose' : transaction.type === 'contribution' ? 'blue' : transaction.type === 'goal_withdraw' ? 'amber' : 'slate'}
                 >
                   {details.badgeText}
-                </span>
+                </Badge>
               </div>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-caption text-muted mt-0.5">
                 <span className="shrink-0 flex-shrink-0 whitespace-nowrap">{formatDateTime(transaction.date, language)}</span>

@@ -231,7 +231,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('all')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'all'
-                ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text font-semibold shadow-xs'
+                ? 'bg-accent text-accent-contrast font-semibold shadow-xs'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -241,7 +241,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('expense')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'expense'
-                ? 'bg-negative/20 text-negative dark:text-negative border border-negative/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -251,7 +251,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('income')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'income'
-                ? 'bg-positive/20 text-positive dark:text-positive border border-positive/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -261,7 +261,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('contribution')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'contribution'
-                ? 'bg-info/20 text-info dark:text-info border border-info/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -271,7 +271,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('adjustment')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'adjustment'
-                ? 'bg-accent/20 text-accent dark:text-accent border border-accent/30 font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
             }`}
           >
@@ -281,7 +281,7 @@ export const HistoryPage: React.FC = () => {
             onClick={() => setTypeFilter('transfer')}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-all shrink-0 ${
               typeFilter === 'transfer'
-                ? 'bg-surface-2 text-content border border-border font-semibold'
+                ? 'bg-accent text-accent-contrast font-semibold'
                 : 'text-muted hover:text-content'
             }`}
           >

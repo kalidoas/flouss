@@ -174,7 +174,7 @@ export const IncomePage: React.FC = () => {
             </span>
           </div>
           <div className={`text-3xl sm:text-4xl font-bold text-positive tracking-tight tabular-nums transition-[filter] duration-200 ${hideBalance ? 'privacy-blur' : ''}`}>
-            <Money amount={totalFilteredIncome} />
+            <Money amount={totalFilteredIncome} className="text-positive" />
           </div>
           <p className="text-xs text-muted mt-1.5 font-medium">
             {t.depositsLogged.replace('{count}', String(filteredIncomeTransactions.length))}
@@ -191,7 +191,7 @@ export const IncomePage: React.FC = () => {
               <Briefcase className="w-4 h-4" />
             </span>
           </div>
-          <div className={`text-3xl sm:text-4xl font-bold text-accent-contrast tracking-tight tabular-nums transition-[filter] duration-200 ${hideBalance ? 'privacy-blur' : ''}`}>
+          <div className={`text-3xl sm:text-4xl font-bold text-content tracking-tight tabular-nums transition-[filter] duration-200 ${hideBalance ? 'privacy-blur' : ''}`}>
             <Money amount={totalAllTimeIncome} />
           </div>
           <p className="text-xs text-muted mt-1.5 font-medium">

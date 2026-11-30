@@ -144,7 +144,7 @@ export const CategoriesPage: React.FC = () => {
               onClick={() => setActiveTab('all')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'all'
-                  ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                  ? 'bg-accent text-accent-contrast shadow-xs'
                   : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
               }`}
             >
@@ -162,7 +162,7 @@ export const CategoriesPage: React.FC = () => {
               onClick={() => setActiveTab('goals')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'goals'
-                  ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                  ? 'bg-accent text-accent-contrast shadow-xs'
                   : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
               }`}
             >
@@ -180,7 +180,7 @@ export const CategoriesPage: React.FC = () => {
               onClick={() => setActiveTab('expenses')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'expenses'
-                  ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                  ? 'bg-accent text-accent-contrast shadow-xs'
                   : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
               }`}
             >
@@ -198,7 +198,7 @@ export const CategoriesPage: React.FC = () => {
               onClick={() => setActiveTab('archived')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 activeTab === 'archived'
-                  ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                  ? 'bg-accent text-accent-contrast shadow-xs'
                   : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
               }`}
             >

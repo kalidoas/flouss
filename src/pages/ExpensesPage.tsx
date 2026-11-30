@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { Badge } from '../components/common/Badge';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppStore } from '../store/useAppStore';
 import { Card } from '../components/common/Card';
@@ -218,7 +219,7 @@ export const ExpensesPage: React.FC = () => {
             <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted block mb-1.5">
               {t.transactionsCount}
             </span>
-            <div className="text-3xl sm:text-4xl font-bold text-accent-contrast tracking-tight tabular-nums">
+            <div className="text-3xl sm:text-4xl font-bold text-content tracking-tight tabular-nums">
               {filteredExpenses.length}
             </div>
             <p className="text-xs text-muted mt-1.5 font-medium">
@@ -245,7 +246,7 @@ export const ExpensesPage: React.FC = () => {
                 onClick={() => setViewScope('month')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   viewScope === 'month'
-                    ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                    ? 'bg-accent text-accent-contrast shadow-xs'
                     : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
                 }`}
               >
@@ -255,7 +256,7 @@ export const ExpensesPage: React.FC = () => {
                 onClick={() => setViewScope('all')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   viewScope === 'all'
-                    ? 'bg-surface text-accent-contrast dark:bg-surface dark:text-text shadow-xs'
+                    ? 'bg-accent text-accent-contrast shadow-xs'
                     : 'text-muted dark:text-muted hover:text-text dark:hover:text-accent-contrast'
                 }`}
               >
@@ -337,9 +338,9 @@ export const ExpensesPage: React.FC = () => {
                     <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                       {dateLabel}
                     </span>
-                    <span className="text-[11px] text-muted font-medium">
-                      ({items.length})
-                    </span>
+                    <Badge size="sm" variant="slate" className="text-[10px]">
+                      {items.length}
+                    </Badge>
                   </div>
 
                   <span className="text-xs font-bold text-negative tabular-nums">
@@ -399,9 +400,9 @@ export const ExpensesPage: React.FC = () => {
                               </h4>
 
                               <div className="mt-0.5">
-                                <span className="inline-flex max-w-full rounded-full bg-canvas/[0.04] dark:bg-surface/[0.04] border border-border/[0.06] dark:border-border/[0.06] px-2 py-0.5 text-[10px] font-medium text-muted dark:text-muted truncate">
+                                <Badge size="sm" variant="slate" className="text-[10px] truncate">
                                   {catName}
-                                </span>
+                                </Badge>
                               </div>
                             </div>
                           </div>
