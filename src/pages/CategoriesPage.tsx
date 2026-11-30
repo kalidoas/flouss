@@ -137,9 +137,22 @@ export const CategoriesPage: React.FC = () => {
 
       {/* Non-sticky Glass Toolbar: Filter Tabs + Search + Group Popover (No bleed-through or overlap) */}
       <div className="rounded-2xl bg-surface p-3 sm:p-4 border border-border-subtle space-y-3">
-        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div className="flex min-w-0 flex-col gap-3">
+          {/* Category and group filters share one scrollable row. */}
+          <div
+            className="relative min-w-0"
+            style={{
+              maskImage: language === 'ar'
+                ? 'linear-gradient(to left, transparent, #000 18px, #000 calc(100% - 18px), transparent)'
+                : 'linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent)',
+              WebkitMaskImage: language === 'ar'
+                ? 'linear-gradient(to left, transparent, #000 18px, #000 calc(100% - 18px), transparent)'
+                : 'linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent)',
+            }}
+          >
+            <div className="flex w-max min-w-full items-center gap-3 overflow-x-auto px-2 py-2 scrollbar-none">
           {/* Segmented Tab Control */}
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-canvas/[0.04] dark:bg-surface/[0.04] rounded-full border border-border/[0.06] dark:border-border/[0.06]">
+          <div role="group" aria-label={tCat.tabs.all} className="flex shrink-0 flex-nowrap items-center gap-1 rounded-full border border-border/[0.06] bg-canvas/[0.04] p-1 dark:border-border/[0.06] dark:bg-surface/[0.04]">
             <button
               onClick={() => setActiveTab('all')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
@@ -213,15 +226,13 @@ export const CategoriesPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Scrollable category group tabs with soft edge fades */}
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <div className="relative min-w-0">
-              <div role="group" aria-label={tCat.groupFilterAll} className="flex min-w-0 items-center gap-1.5 overflow-x-auto px-1 py-1 scrollbar-none">
+          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border-subtle" />
+          <div role="group" aria-label={tCat.groupFilterAll} className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
                   aria-pressed={selectedGroup === 'all'}
                   onClick={() => setSelectedGroup('all')}
-                  className={`min-h-9 shrink-0 rounded-full border px-3 text-xs font-semibold transition-colors ${selectedGroup === 'all' ? 'border-border-strong bg-surface-raised text-content' : 'border-border-subtle bg-surface text-muted hover:text-content'}`}
+                  className={`min-h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors ${selectedGroup === 'all' ? 'border-border-strong bg-surface-raised text-content' : 'border-border-subtle bg-surface text-muted hover:text-content'}`}
                 >
                   {tCat.groupFilterAll}
                 </button>
@@ -233,20 +244,19 @@ export const CategoriesPage: React.FC = () => {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setSelectedGroup(groupId)}
-                      className={`inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border px-3 text-xs font-semibold transition-colors ${isSelected ? 'border-border-strong bg-surface-raised text-content' : 'border-border-subtle bg-surface text-muted hover:text-content'}`}
+                      className={`inline-flex min-h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-xs font-semibold transition-colors ${isSelected ? 'border-border-strong bg-surface-raised text-content' : 'border-border-subtle bg-surface text-muted hover:text-content'}`}
                     >
                       <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ backgroundColor: getCategoryVisualColor(groupId) }} />
                       {getCategoryGroupName(groupId, language)}
                     </button>
                   );
                 })}
-              </div>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 start-0 w-5 bg-gradient-to-r from-surface to-transparent dark:from-bg rtl:bg-gradient-to-l" />
-              <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 end-0 w-5 bg-gradient-to-l from-surface to-transparent dark:from-bg rtl:bg-gradient-to-r" />
-            </div>
+          </div>
+          </div>
+          </div>
 
-            {/* Search Input */}
-            <div className="relative w-full">
+          {/* Search Input */}
+          <div className="relative w-full">
               <Search className="w-3.5 h-3.5 text-muted absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -255,7 +265,6 @@ export const CategoriesPage: React.FC = () => {
                 placeholder={tCat.filterPlaceholder}
                 className="min-h-10 w-full rounded-full border border-border-subtle bg-surface px-3 ps-8 text-xs text-content placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               />
-            </div>
           </div>
         </div>
       </div>
