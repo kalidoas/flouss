@@ -2,9 +2,9 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { Modal } from '../common/Modal';
 import { Button } from '../common/Button';
-import { AmountKeypad } from '../common/AmountKeypad';
 import { CategoryChipRow } from '../common/CategoryChipRow';
 import { CustomDatePicker } from '../common/CustomDatePicker';
+import { TransactionAmountKeypad, evaluateAmountExpression } from './TransactionAmountKeypad';
 import {
   getTodayDateStr,
   getCurrentTimeStr,
@@ -16,7 +16,7 @@ import { calculateFinancialAccountBalances } from '../../utils/financialAccounts
 import { translations } from '../../i18n/translations';
 import { getSubCategoryName } from '../../utils/i18nHelpers';
 import { Transaction } from '../../types';
-import { AlertTriangle, Check, Clock3 } from 'lucide-react';
+import { AlertTriangle, Check, Pencil } from 'lucide-react';
 
 interface AddExpenseModalProps {
   isOpen: boolean;
@@ -82,7 +82,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
     typeof storeBalance === 'number' && !isNaN(storeBalance)
       ? storeBalance
       : calculateAvailableBalance(initialBalance, transactions);
-  const numericAmount = parseFloat(amountStr.replace(/\s/g, '').replace(',', '.')) || 0;
+  const numericAmount = evaluateAmountExpression(amountStr) ?? 0;
   const accountBalances = calculateFinancialAccountBalances(financialAccounts, transactions);
   const selectedAccountBalance = financialAccountId ? accountBalances[financialAccountId] ?? availableBalance : availableBalance;
   const isOverBalance = numericAmount > selectedAccountBalance;
@@ -162,16 +162,18 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
       title={transactionToEdit ? t.transactionTitleExpenseEdit : t.transactionTitleExpense}
       subtitle={transactionToEdit ? t.transactionSubtitleExpenseEdit : t.transactionSubtitleExpense}
       maxWidth="md"
+      className="sm:[&>div.overflow-y-auto]:!p-3"
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2.5 sm:gap-0.5">
         {/* 1. Large Amount Readout with tactile In-App Keypad */}
-        <AmountKeypad
+        <TransactionAmountKeypad
           amount={amountStr}
           onChange={(val) => {
             setAmountStr(val);
             setError('');
           }}
           currency={translations[language].currency}
+          language={language}
         />
 
         {error && <p className="text-xs font-semibold text-negative">{error}</p>}
@@ -194,13 +196,15 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
           <span className="text-[11px] font-medium text-muted uppercase tracking-wider block">
             {t.category}
           </span>
-          <CategoryChipRow
-            categories={activeCategories}
-            selectedId={categoryId}
-            onSelect={handleSelectCategory}
-            language={language}
-            type="expense"
-          />
+          <div className="overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)' }}>
+            <CategoryChipRow
+              categories={activeCategories}
+              selectedId={categoryId}
+              onSelect={handleSelectCategory}
+              language={language}
+              type="expense"
+            />
+          </div>
         </div>
 
         {financialAccounts.length > 1 && (
@@ -214,15 +218,15 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
 
         {/* Optional Subcategories Chips */}
         {availableSubcategories.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <div className="grid grid-flow-col grid-rows-2 auto-cols-max gap-1.5 overflow-x-auto no-scrollbar py-1">
             {availableSubcategories.map((sub) => {
               const isSelected = subCategoryId === sub.id;
               return (
-                <button
+              <button
                   key={sub.id}
                   type="button"
                   onClick={() => setSubCategoryId(isSelected ? null : sub.id)}
-                  className={`min-h-[36px] px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
+                  className={`min-h-[36px] whitespace-nowrap px-3 rounded-full text-xs font-medium transition-all cursor-pointer ${
                     isSelected
                       ? 'bg-negative text-accent-contrast font-bold'
                       : 'bg-surface-raised border border-border-subtle text-muted hover:text-content'
@@ -252,7 +256,7 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
         {/* 4. Optional Note Input */}
         <label className="block rounded-2xl border border-border-subtle bg-surface px-3.5 py-2">
           <span className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold text-muted">
-            <Clock3 className="h-3 w-3" />
+            <Pencil className="h-3 w-3" />
             {t.note}
           </span>
           <input
@@ -263,23 +267,8 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({
           />
         </label>
 
-        {/* 4. Optional Note Input */}
-        <label className="block rounded-2xl border border-border-subtle bg-surface px-3.5 py-2">
-          <span className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold text-muted">
-            <Clock3 className="h-3 w-3" />
-            {t.note}
-          </span>
-          <input
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder={t.notePlaceholderExpense}
-            className="min-h-9 w-full bg-transparent text-base text-content placeholder:text-muted focus:outline-none"
-            inputMode="text"
-          />
-        </label>
-
         {/* 5. Sticky Full-Width Save Button (black pill) */}
-        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md">
+        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md" style={{ paddingBlockEnd: 'max(env(safe-area-inset-bottom), 0.75rem)' }}>
           <button
             type="submit"
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-content text-canvas text-sm font-bold transition-all active:scale-[0.98]"

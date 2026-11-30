@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Check, Clock3 } from 'lucide-react';
+import { Check, Pencil } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { Modal } from '../common/Modal';
-import { AmountKeypad } from '../common/AmountKeypad';
 import { CustomDatePicker } from '../common/CustomDatePicker';
 import { CategoryChipRow } from '../common/CategoryChipRow';
+import { TransactionAmountKeypad, evaluateAmountExpression } from './TransactionAmountKeypad';
 import { translations } from '../../i18n/translations';
 import { getCurrentTimeStr, getTodayDateStr } from '../../utils/formatters';
 
@@ -67,8 +67,8 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    const value = Number(amount.replace(',', '.'));
-    if (!Number.isFinite(value) || value <= 0) {
+    const value = evaluateAmountExpression(amount);
+    if (value === null || value <= 0) {
       setError(t.amountRequired);
       return;
     }
@@ -101,8 +101,9 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
       onClose={onClose}
       title={type === 'expense' ? t.addExpense : t.addIncome}
       maxWidth="md"
+      className="sm:[&>div.overflow-y-auto]:!p-3"
     >
-      <form onSubmit={submit} className="flex flex-col gap-3.5" dir={isArabic ? 'rtl' : 'ltr'}>
+      <form onSubmit={submit} className="flex flex-col gap-2.5 sm:gap-0.5" dir={isArabic ? 'rtl' : 'ltr'}>
         {/* Expense / Income Segmented Switcher */}
         <div className="grid grid-cols-2 gap-1.5 rounded-control bg-surface-raised p-1">
           {(['expense', 'income'] as const).map((entryType) => (
@@ -115,7 +116,7 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
                 setSelectionId('');
                 setError('');
               }}
-              className={`min-h-[44px] rounded-control px-3 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              className={`min-h-[44px] rounded-control px-3 text-xs sm:min-h-9 sm:text-sm font-bold transition-all cursor-pointer ${
                 type === entryType
                   ? entryType === 'income'
                     ? 'bg-positive text-accent-contrast shadow-xs'
@@ -129,13 +130,14 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
         </div>
 
         {/* 1. Large Amount Readout with in-app numeric Keypad */}
-        <AmountKeypad
+        <TransactionAmountKeypad
           amount={amount}
           onChange={(val) => {
             setAmount(val);
             setError('');
           }}
           currency={translations[language].currency}
+          language={language}
         />
 
         {/* 2. One-Row Category Chips */}
@@ -143,14 +145,16 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
           <span className="text-[11px] font-medium text-muted uppercase tracking-wider block">
             {type === 'expense' ? t.category : t.source}
           </span>
-          <CategoryChipRow
-            categories={type === 'expense' ? (options as any) : undefined}
-            incomeSources={type === 'income' ? (options as any) : undefined}
-            selectedId={selectionId}
-            onSelect={(id) => setSelectionId(id)}
-            language={language}
-            type={type}
-          />
+          <div className="overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 1rem, black calc(100% - 1rem), transparent)' }}>
+            <CategoryChipRow
+              categories={type === 'expense' ? (options as any) : undefined}
+              incomeSources={type === 'income' ? (options as any) : undefined}
+              selectedId={selectionId}
+              onSelect={(id) => setSelectionId(id)}
+              language={language}
+              type={type}
+            />
+          </div>
         </div>
 
         {financialAccounts.length > 1 && (
@@ -177,23 +181,23 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
         </div>
 
         {/* 4. Note Input */}
-        <label className="block rounded-2xl border border-border-subtle bg-surface px-3.5 py-2">
-          <span className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold text-muted">
-            <Clock3 className="h-3 w-3" />
+        <label className="block rounded-2xl border border-border-subtle bg-surface px-3.5 py-1.5 sm:py-1">
+          <span className="mb-0.5 flex items-center gap-1.5 text-[10px] font-semibold text-muted">
+            <Pencil className="h-3 w-3" />
             {t.note}
           </span>
           <input
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={type === 'expense' ? t.notePlaceholderExpense : t.notePlaceholderIncome}
-            className="min-h-9 w-full bg-transparent text-xs text-content placeholder:text-muted focus:outline-none"
+            className="min-h-8 w-full bg-transparent text-xs text-content placeholder:text-muted focus:outline-none sm:min-h-7"
           />
         </label>
 
         {error && <p role="alert" className="text-xs font-semibold text-negative">{error}</p>}
 
         {/* 5. Sticky Full-Width Save Button */}
-        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md">
+        <div className="sticky bottom-0 bg-surface/95 dark:bg-[bg-bg]/95 pt-2 border-t border-border-subtle dark:border-border/10 backdrop-blur-md" style={{ paddingBlockEnd: 'max(env(safe-area-inset-bottom), 0.75rem)' }}>
           <button
             type="submit"
             className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-bold text-accent-contrast shadow-md transition-all active:scale-[0.98] cursor-pointer ${
@@ -201,7 +205,7 @@ export const QuickAddSheet: React.FC<QuickAddSheetProps> = ({ isOpen, onClose, i
             }`}
           >
             <Check className="h-4 w-4 stroke-[2.5]" />
-            <span>{t.save}</span>
+            <span>{type === 'income' ? t.saveIncome : t.save}</span>
           </button>
         </div>
       </form>
