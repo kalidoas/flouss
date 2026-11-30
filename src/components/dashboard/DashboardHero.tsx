@@ -1,3 +1,6 @@
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Compass, Eye, EyeOff } from "lucide-react";
+import { BudgetRing } from "./BudgetRing";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { Money } from '../common/Money';
@@ -11,10 +14,6 @@ import { getNetPresentation } from '../../utils/dashboard';
 import { translations } from '../../i18n/translations';
 import { ArrowDownRight, ArrowUpRight, Pencil, PiggyBank, TrendingDown, TrendingUp } from 'lucide-react';
 import { GrainyHeroBackdrop } from '../backgrounds/GrainyHeroBackdrop';
-<<<<<<< HEAD
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { BudgetRing } from './BudgetRing';
-=======
 import { useMotionPrefs } from '../../motion/useMotionPrefs';
 
 export type DisplayCurrency = 'MAD' | 'EUR' | 'USD';
@@ -27,7 +26,6 @@ export const STATIC_FX_RATES: Record<DisplayCurrency, number> = {
 } as const;
 
 const DISPLAY_CURRENCIES: readonly DisplayCurrency[] = ['MAD', 'EUR', 'USD'];
->>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
 
 interface Props {
   selectedMonth: string;
@@ -36,16 +34,17 @@ interface Props {
 
 export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = false }) => {
   const { initialBalance = null, transactions = [], subscriptions = [], language } = useAppStore();
+  const reducedMotion = useMotionPrefs();
+  const [isHidden, setIsHidden] = useState(false);
+  const toggleHideBalance = () => setIsHidden((v) => !v);
+  const hasAnimatedOnce = useRef(false);
   const txList = transactions || [];
   const [adjustOpen, setAdjustOpen] = useState(false);
   const [contributionOpen, setContributionOpen] = useState(false);
-<<<<<<< HEAD
-=======
   const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>('MAD');
   const [tiltPermissionNeeded, setTiltPermissionNeeded] = useState(false);
   const [tiltActive, setTiltActive] = useState(false);
 
->>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
   const balanceCardRef = useRef<HTMLDivElement>(null);
   const t = translations[language].dashboard;
   const tCommon = translations[language].common;
@@ -81,8 +80,6 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
   const deltaPercent = openingBalance !== 0 ? Math.round((delta / Math.abs(openingBalance)) * 100) : 0;
   const deltaPositive = delta >= 0;
 
-<<<<<<< HEAD
-=======
   const convertedBalance = summary.balance * STATIC_FX_RATES[displayCurrency];
   const [odometerValue, setOdometerValue] = useState<number>(convertedBalance);
 
@@ -164,7 +161,6 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
     }
   };
 
->>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
   const selectedTransactions = useMemo(
     () => txList.filter((transaction) => isTransactionInMonth(transaction?.date, safeMonth)),
     [txList, safeMonth]
@@ -210,15 +206,6 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
         className="spotlight-card flouss-balance-hero group relative isolate overflow-hidden rounded-[24px] bg-surface dark:bg-surface-3/5 p-5 sm:p-6 border border-border-subtle dark:border-white/10 shadow-xs min-w-0 min-h-[220px] sm:min-h-[250px]"
       >
         <GrainyHeroBackdrop />
-<<<<<<< HEAD
-        <div className="relative z-10 flex items-start justify-between min-w-0">
-          <div className="flex flex-col gap-2 min-w-0">
-            {/* Title & Edit Button */}
-            <div className="flex items-center gap-2 min-w-0">
-              <h1 className="text-[13px] sm:text-xs font-semibold text-muted dark:text-muted truncate leading-tight">
-                {t.totalBalance}
-              </h1>
-=======
         <div className="relative z-10 flex flex-col gap-2 min-w-0">
           {/* Header: Title + Privacy Toggle + Tilt/Edit */}
           <div className="flex items-center justify-between gap-2 min-w-0">
@@ -250,7 +237,6 @@ export const DashboardHero: React.FC<Props> = ({ selectedMonth, emptyState = fal
                 </button>
               )}
 
->>>>>>> 4331e260 (feat(ui): replace dashboard with emerald bento grid, remove onboarding coin, add floating dock)
               {!emptyState && isCurrentMonth && (
                 <button
                   type="button"
